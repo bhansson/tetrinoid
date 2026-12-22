@@ -9,6 +9,7 @@ Browser game, live at https://tetrinoid.zn.se. Plain JavaScript, Three.js (pinne
 - **All player input goes through `act()`** in `src/replay.js`. Changing `game.input` or calling `launch`, `rotate`, `hold` or `nudge` directly from `main.js` makes the game impossible to verify.
 - **Action order in `ACTIONS` is the recording format.** Add new actions last.
 - The simulation never touches rendering or audio. They read its state and react to `game.events`.
+- The server picks the seed: `takeTicket()` in `src/leaderboard.js` hands out one fetched in advance. A game without a ticket can be played but not posted.
 - Player names come from strangers: validate with `cleanName`, show with `textContent` only.
 
 ## Testing

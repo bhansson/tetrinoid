@@ -54,7 +54,7 @@ The game runs on Cloudflare Workers with a D1 database.
 
 ## How scores are checked
 
-The browser records the random seed and every input. The server plays the game back and uses its own result, so `src/sim.js` must behave identically everywhere. If you change the rules, raise `RULES` in `src/replay.js`.
+Each game starts with a ticket from the server, which picks the random seed. The browser records every input. The server then plays the game back, uses its own result, and refuses games posted faster than they can be played. That is why `src/sim.js` must behave identically everywhere. If you change the rules, raise `RULES` in `src/replay.js`.
 
 ## Code
 
@@ -66,10 +66,10 @@ The browser records the random seed and every input. The server plays the game b
 | `src/audio.js` | Music and sound |
 | `src/main.js` | Input, menus and the game loop |
 | `worker/index.js` | Score API |
-| `music-versions/` | Unused music, and the Python scripts that generate the current tracks |
+| `music-versions/` | Music sketches, and the Python scripts that generate the current tracks |
 
 ## License
 
 Copyright (C) 2026 bhansson. Free software under the [GNU General Public License](LICENSE), version 3 or later. You may use, change and share it, as long as versions you share stay under the same license with their source code available.
 
-The license covers the code and the tracker music (`title`, `space`, `attack` and the Python scripts). The sound effects, and the music in `music-versions/first` and `music-versions/second`, were made with ElevenLabs and follow its terms instead.
+The license covers the code and the tracker music (`title`, `space`, `attack` and the Python scripts). The sound effects were made with ElevenLabs and follow its terms instead.

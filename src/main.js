@@ -1,6 +1,6 @@
 import { OVERDRIVE_SECONDS, POWER_SECONDS, STEP, createGame, makePiece, pressure, stackHeight, step } from './sim.js';
 import { act, cleanName, startRecording } from './replay.js';
-import { drawTop, loadTop, newPlayerId, postGame } from './leaderboard.js';
+import { drawTop, loadTop, newPlayerId, postGame, prepareTicket, takeTicket } from './leaderboard.js';
 import { createBot, stepBot } from './bot.js';
 import { THEMES, TRAILS } from './themes.js';
 import { createView } from './render.js';
@@ -158,6 +158,7 @@ function fillList(container, entries) {
 }
 
 function openTitle() {
+  prepareTicket();
   game = createGame(Date.now());
   bot = createBot({ error: 0.4, reaction: 0.7 });
   applyLook();
@@ -177,7 +178,8 @@ function openTitle() {
 
 function startGame() {
   audio.start();
-  recording = startRecording(Math.floor(Math.random() * 2 ** 31));
+  const { ticket, seed } = takeTicket();
+  recording = { ...startRecording(seed), ticket };
   game = recording.game;
   applyLook();
   view.reset();
@@ -234,7 +236,8 @@ function finishGame() {
   if (next) $('unlock-bar').value = save.lifetime / next.unlock;
   audio.setMood({ playing: false, over: false, overdrive: false });
   $('tip').classList.remove('on');
-  $('post').hidden = false;
+  $('post').hidden = !recording.ticket;
+  $('unranked').hidden = Boolean(recording.ticket);
   $('name').value = save.name;
   $('post-note').textContent = 'Your nickname and score will be public.';
   show('over');
@@ -623,6 +626,7 @@ function frame(now) {
 }
 
 async function boot() {
+  prepareTicket();
   const requested = Number.parseInt(params.get('q'), 10);
   const tier = requested >= 0 && requested <= 2 ? requested : (touch ? 1 : 2);
   view = await createView(canvas, { reducedMotion, forceWebGL: params.has('webgl'), tier });
