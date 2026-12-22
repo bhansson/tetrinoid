@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0620">
+<meta name="description" content="Launch tetrominoes into a hanging glass stack, prime bricks with the ball, and detonate whole rows.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g fill='%231fd6ff'><rect x='1' y='2' width='4' height='4' rx='1'/><rect x='6' y='2' width='4' height='4' rx='1'/><rect x='11' y='2' width='4' height='4' rx='1'/><rect x='6' y='7' width='4' height='4' rx='1' fill='%23fff'/></g></svg>">
+<title>Tetrinoid</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-screen="loading">
+<canvas id="view" aria-label="Game board"></canvas>
+
+<div id="hud">
+  <div class="side side-left">
+    <div class="score"><output id="score">0</output><span id="double">x2</span></div>
+    <p class="quiet" id="best"></p>
+    <button class="slot" id="hold" type="button"><span>Hold</span><svg id="held" viewBox="0 0 4 2" aria-hidden="true"></svg></button>
+  </div>
+  <div class="side side-right">
+    <div class="slot"><span>Next</span><div id="next"></div></div>
+    <p class="level">Level <b id="level">1</b></p>
+    <p class="quiet" id="rows"></p>
+    <ul id="powers"></ul>
+  </div>
+  <div class="tools">
+    <button id="mute" type="button">Mute</button>
+    <button id="pause" type="button">Pause</button>
+  </div>
+</div>
+<div id="callouts" aria-hidden="true"></div>
+<p id="tip" role="status"></p>
+
+<main id="title" class="screen">
+  <h1 id="logo" aria-label="Tetrinoid"></h1>
+  <p class="pitch">The ball primes bricks. Your pieces finish rows. Primed bricks turn a finished row into a chain reaction.</p>
+  <button class="play" id="play" type="button">Play</button>
+  <p class="quiet" id="record"></p>
+  <button class="plain" id="open-top" type="button">Global top 10</button>
+  <div class="choices">
+    <fieldset id="themes"><legend>Theme</legend></fieldset>
+    <fieldset id="trails"><legend>Ball trail</legend></fieldset>
+  </div>
+  <dl class="keys" id="keys"></dl>
+</main>
+
+<section id="paused" class="screen" aria-labelledby="paused-title">
+  <h2 id="paused-title">Paused</h2>
+  <button class="play" id="resume" type="button">Resume</button>
+  <button class="plain" id="quit" type="button">Quit to title</button>
+</section>
+
+<section id="over" class="screen" aria-labelledby="over-title">
+  <h2 id="over-title">The stack got you</h2>
+  <p class="final" id="final"></p>
+  <p id="verdict"></p>
+  <dl class="stats" id="stats"></dl>
+  <div class="unlock" id="unlock"><p id="unlock-text"></p><progress id="unlock-bar" max="1" value="0"></progress></div>
+  <form id="post">
+    <label for="name">Post to the global top list</label>
+    <div><input id="name" maxlength="16" placeholder="Your nickname" autocomplete="nickname" spellcheck="false" enterkeyhint="send" required><button type="submit">Post score</button></div>
+    <p class="quiet" id="post-note" role="status">Your nickname and score will be public.</p>
+  </form>
+  <button class="play" id="again" type="button">Play again</button>
+  <button class="plain" id="home" type="button">Title screen</button>
+</section>
+
+<section id="top" class="screen" aria-labelledby="top-title">
+  <h2 id="top-title">Global top 10</h2>
+  <p id="top-note" role="status"></p>
+  <ol id="top-list"></ol>
+  <button class="play" id="top-play" type="button">Play</button>
+  <button class="plain" id="top-home" type="button">Title screen</button>
+</section>
+
+<p id="failure" class="screen" hidden></p>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

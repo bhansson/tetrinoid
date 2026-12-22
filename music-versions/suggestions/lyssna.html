@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tetrinoid: välj spelmusik</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 1.8rem; padding: 2rem 1.2rem; box-sizing: border-box; background: #0a0620; color: #eef2ff; font: 1.05rem/1.4 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  h1, h2, p { margin: 0; }
+  h2 { font-size: 1.25rem; }
+  p { color: #a9b2e0; margin: 0.15rem 0 0.6rem; }
+  audio { width: min(34rem, 88vw); }
+</style>
+<h1>Välj spelmusik</h1>
+<section><h2>1. Hjälten</h2><p>Stor hjältemelodi, 125 BPM</p><audio controls loop src="1-hjalten.mp3"></audio></section>
+<section><h2>2. Anfallet</h2><p>Snabb och aggressiv, 140 BPM</p><audio controls loop src="2-anfallet.mp3"></audio></section>
+<section><h2>3. Rymden</h2><p>Drömsk och svävande, 112 BPM</p><audio controls loop src="3-rymden.mp3"></audio></section>
+<section><h2>4. Funken</h2><p>Studsig med slapbas, 120 BPM</p><audio controls loop src="4-funken.mp3"></audio></section>
+<script>
+  const players = [...document.querySelectorAll('audio')];
+  for (const player of players) {
+    player.addEventListener('play', () => players.forEach((other) => { if (other !== player) other.pause(); }));
+  }
+</script>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "tetrinoid",
+  "private": true,
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "wrangler d1 migrations apply tetrinoid --local && wrangler dev --port 8787",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js",
+    "balance": "node test/balance.js weak & node test/balance.js average & node test/balance.js strong & wait",
+    "deploy": "vite build && wrangler d1 migrations apply tetrinoid --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5",
+    "wrangler": "^4.176.2"
+  }
+}
